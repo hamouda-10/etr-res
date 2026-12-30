@@ -1,4 +1,5 @@
 import { formatEgp, type PerfumeProduct } from '../data/catalog';
+import { TravertinePedestal } from './BotanicalBackdrop';
 import {
   BagIcon,
   DownArrowIcon,
@@ -92,108 +93,207 @@ export function StageLayer({
         className="absolute inset-0"
         style={sectionStyle(sectionStates[0])}
       >
-        {/* Flowers (behind the bottle canvas) */}
+        {/* Lush multi-layered floral framing & depth-of-field drifting petals (behind the bottle canvas) */}
         {!isPortrait ? (
           <>
-            {/* Large iris facing right */}
+            {/* Left main iris bouquet */}
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite bloom-breathe absolute"
               style={{
-                width: 'calc(540 * var(--u))',
-                height: 'calc(540 * var(--u))',
-                left: 'calc(-226 * var(--u))',
-                bottom: 'calc(120 * var(--u))',
+                ['--r' as string]: '14deg',
+                width: 'calc(580 * var(--u))',
+                height: 'calc(580 * var(--u))',
+                left: 'calc(-225 * var(--u))',
+                bottom: 'calc(90 * var(--u))',
                 backgroundPosition: '0 0',
-                transform: 'rotate(14deg)',
+                filter: 'drop-shadow(0 18px 28px rgba(94, 11, 38, 0.16))',
               }}
             />
-            {/* Large iris facing left */}
+            {/* Secondary softer lower-left iris bloom for fullness */}
             <div
               className="flower-sprite absolute"
               style={{
-                width: 'calc(500 * var(--u))',
-                height: 'calc(500 * var(--u))',
-                right: 'calc(-232 * var(--u))',
-                top: 'calc(70 * var(--u))',
+                width: 'calc(380 * var(--u))',
+                height: 'calc(380 * var(--u))',
+                left: 'calc(-145 * var(--u))',
+                bottom: 'calc(-42 * var(--u))',
+                backgroundPosition: '0 0',
+                transform: 'rotate(-16deg) scaleX(-1)',
+                filter: 'brightness(0.95) saturate(1.12) blur(1.2px) drop-shadow(0 12px 20px rgba(94, 11, 38, 0.14))',
+              }}
+            />
+
+            {/* Right main iris bouquet */}
+            <div
+              className="flower-sprite bloom-breathe absolute"
+              style={{
+                ['--r' as string]: '-5deg',
+                width: 'calc(560 * var(--u))',
+                height: 'calc(560 * var(--u))',
+                right: 'calc(-210 * var(--u))',
+                top: 'calc(168 * var(--u))',
                 backgroundPosition: '100% 0',
-                transform: 'rotate(-4deg)',
+                filter: 'drop-shadow(0 20px 30px rgba(94, 11, 38, 0.18))',
               }}
             />
-            {/* Small curled petal */}
+            {/* Right upper secondary iris peeking behind the header margin */}
             <div
               className="flower-sprite absolute"
               style={{
-                width: 'calc(200 * var(--u))',
-                height: 'calc(200 * var(--u))',
-                left: 'calc(50% - 456 * var(--u))',
-                top: 'calc(50% - 370 * var(--u))',
+                width: 'calc(420 * var(--u))',
+                height: 'calc(420 * var(--u))',
+                right: 'calc(-195 * var(--u))',
+                top: 'calc(40 * var(--u))',
+                backgroundPosition: '100% 0',
+                transform: 'rotate(-22deg)',
+                filter: 'brightness(1.03) saturate(1.08)',
+              }}
+            />
+            {/* Lower-right velvet rose petal cluster tucked against silk drapery */}
+            <div
+              className="flower-sprite absolute"
+              style={{
+                width: 'calc(340 * var(--u))',
+                height: 'calc(340 * var(--u))',
+                right: 'calc(-80 * var(--u))',
+                bottom: 'calc(-35 * var(--u))',
+                backgroundPosition: '0 0',
+                transform: 'rotate(-42deg) scaleX(-1)',
+                filter: 'brightness(1.06) saturate(0.86) hue-rotate(-8deg)',
+              }}
+            />
+
+            {/* Floating bokeh & sharp petals scattered across the depth field */}
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '22deg',
+                width: 'calc(182 * var(--u))',
+                height: 'calc(182 * var(--u))',
+                left: 'calc(50% - 418 * var(--u))',
+                top: 'calc(50% - 348 * var(--u))',
                 backgroundPosition: '0 100%',
+                filter: 'saturate(1.18) drop-shadow(0 12px 18px rgba(94, 11, 38, 0.16))',
               }}
             />
-            {/* Flat petal */}
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite petal-float-b absolute"
               style={{
-                width: 'calc(230 * var(--u))',
-                height: 'calc(230 * var(--u))',
-                left: 'calc(50% + 236 * var(--u))',
-                top: 'calc(50% + 188 * var(--u))',
+                ['--r' as string]: '-28deg',
+                width: 'calc(126 * var(--u))',
+                height: 'calc(126 * var(--u))',
+                left: 'calc(50% - 560 * var(--u))',
+                top: 'calc(50% - 280 * var(--u))',
                 backgroundPosition: '100% 100%',
+                filter: 'blur(3.6px) saturate(1.15)',
+                opacity: 0.78,
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-b absolute"
+              style={{
+                ['--r' as string]: '-18deg',
+                width: 'calc(148 * var(--u))',
+                height: 'calc(148 * var(--u))',
+                left: 'calc(50% + 185 * var(--u))',
+                top: 'calc(50% - 265 * var(--u))',
+                backgroundPosition: '100% 100%',
+                filter: 'blur(2.4px) saturate(1.16)',
+                opacity: 0.85,
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '40deg',
+                width: 'calc(112 * var(--u))',
+                height: 'calc(112 * var(--u))',
+                left: 'calc(50% + 365 * var(--u))',
+                top: 'calc(50% - 45 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'blur(4.2px) saturate(1.18)',
+                opacity: 0.68,
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '-44deg',
+                width: 'calc(94 * var(--u))',
+                height: 'calc(94 * var(--u))',
+                left: 'calc(50% - 465 * var(--u))',
+                top: 'calc(50% + 122 * var(--u))',
+                backgroundPosition: '100% 100%',
+                filter: 'blur(2.8px) saturate(1.22)',
+                opacity: 0.76,
               }}
             />
           </>
         ) : (
           <>
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite bloom-breathe absolute"
               style={{
-                width: 'calc(262 * var(--u))',
-                height: 'calc(262 * var(--u))',
-                left: 'calc(-116 * var(--u))',
-                bottom: 'calc(158 * var(--u))',
+                ['--r' as string]: '14deg',
+                width: 'calc(280 * var(--u))',
+                height: 'calc(280 * var(--u))',
+                left: 'calc(-118 * var(--u))',
+                bottom: 'calc(138 * var(--u))',
                 backgroundPosition: '0 0',
-                transform: 'rotate(14deg)',
+                filter: 'drop-shadow(0 12px 18px rgba(94, 11, 38, 0.14))',
               }}
             />
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite bloom-breathe absolute"
               style={{
-                width: 'calc(262 * var(--u))',
-                height: 'calc(262 * var(--u))',
-                right: 'calc(-118 * var(--u))',
-                top: 'calc(50% - 330 * var(--u))',
+                ['--r' as string]: '-6deg',
+                width: 'calc(280 * var(--u))',
+                height: 'calc(280 * var(--u))',
+                right: 'calc(-122 * var(--u))',
+                top: 'calc(50% - 310 * var(--u))',
                 backgroundPosition: '100% 0',
-                transform: 'rotate(-4deg)',
+                filter: 'drop-shadow(0 12px 18px rgba(94, 11, 38, 0.14))',
               }}
             />
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite petal-float-a absolute"
               style={{
-                width: 'calc(94 * var(--u))',
-                height: 'calc(94 * var(--u))',
-                left: 'calc(50% - 146 * var(--u))',
-                top: 'calc(50% - 226 * var(--u))',
+                ['--r' as string]: '18deg',
+                width: 'calc(98 * var(--u))',
+                height: 'calc(98 * var(--u))',
+                left: 'calc(50% - 152 * var(--u))',
+                top: 'calc(50% - 228 * var(--u))',
                 backgroundPosition: '0 100%',
+                filter: 'saturate(1.16)',
               }}
             />
             <div
-              className="flower-sprite absolute"
+              className="flower-sprite petal-float-b absolute"
               style={{
+                ['--r' as string]: '-24deg',
                 width: 'calc(112 * var(--u))',
                 height: 'calc(112 * var(--u))',
-                left: 'calc(50% + 62 * var(--u))',
-                top: 'calc(50% + 158 * var(--u))',
+                left: 'calc(50% + 56 * var(--u))',
+                top: 'calc(50% + 148 * var(--u))',
                 backgroundPosition: '100% 100%',
+                filter: 'blur(1.4px) saturate(1.15)',
               }}
             />
           </>
         )}
 
+        {/* Sculptural Travertine Stone Pedestal beneath the tilted bottle */}
+        <TravertinePedestal isPortrait={isPortrait} />
+
         {/* Giant split Arabic Ruq'ah word around the live bottle */}
         <h1
           aria-label={activePerfume.name}
           className="font-ruqaa m-0 select-none text-[#5e0b26]"
-          style={{ fontWeight: 400, lineHeight: 0 }}
+          style={{
+            fontWeight: 400,
+            lineHeight: 0,
+            textShadow: '0 6px 26px rgba(94, 11, 38, 0.10)',
+          }}
         >
           {!isPortrait ? (
             <>
@@ -255,7 +355,7 @@ export function StageLayer({
             !isPortrait
               ? {
                   right: 'calc(104 * var(--u))',
-                  top: 'calc(50% - 292 * var(--u))',
+                  top: 'calc(50% - 280 * var(--u))',
                 }
               : {
                   right: 'calc(20 * var(--u))',
@@ -273,7 +373,10 @@ export function StageLayer({
           >
             {activePerfume.subtitle}
           </p>
-          <div className="mt-2 flex items-center gap-2 text-[#5e0b26]/75" style={{ fontSize: !isPortrait ? 'max(12px, calc(15 * var(--u)))' : '11px' }}>
+          <div
+            className="mt-2 flex items-center gap-2 text-[#5e0b26]/80"
+            style={{ fontSize: !isPortrait ? 'max(12px, calc(15 * var(--u)))' : '11px' }}
+          >
             <span>{activePerfume.concentration}</span>
             <span aria-hidden="true">·</span>
             <button
@@ -284,16 +387,21 @@ export function StageLayer({
               تصفّح المجموعة
             </button>
           </div>
+          {/* Delicate editorial hairline accent */}
+          <div
+            aria-hidden="true"
+            className="mt-3 h-[1px] w-28 bg-[#5e0b26]/40"
+          />
         </div>
 
-        {/* Size switcher + Primary Add Bottle Pill Button */}
+        {/* Frosted Size switcher + Primary Add Bottle Pill Button with Bag Icon */}
         <div
           className="pointer-events-auto absolute left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5"
           style={{
             bottom: !isPortrait ? 'calc(44 * var(--u))' : 'calc(92 * var(--u))',
           }}
         >
-          <div className="flex items-center gap-1.5 text-xs text-[#5e0b26]">
+          <div className="flex items-center gap-1 rounded-full border border-[#5e0b26]/14 bg-[#faf1eb]/78 p-1 text-xs text-[#5e0b26] backdrop-blur-sm shadow-sm">
             {activePerfume.sizes.map((s) => {
               const active = s.ml === selectedHeroMl;
               return (
@@ -301,10 +409,10 @@ export function StageLayer({
                   key={s.ml}
                   type="button"
                   onClick={() => onSelectHeroMl(s.ml)}
-                  className={`cursor-pointer rounded-full px-3 py-1 tabular-nums transition-colors ${
+                  className={`cursor-pointer rounded-full px-3.5 py-1 tabular-nums transition-colors ${
                     active
-                      ? 'bg-[#5e0b26]/14 font-semibold text-[#5e0b26]'
-                      : 'text-[#5e0b26]/65 hover:text-[#5e0b26]'
+                      ? 'bg-[#5e0b26] font-semibold text-[#f6ead9]'
+                      : 'text-[#5e0b26]/80 hover:text-[#5e0b26]'
                   }`}
                 >
                   {s.label}
@@ -316,21 +424,22 @@ export function StageLayer({
           <button
             type="button"
             onClick={onAddHeroBottle}
-            className="flex cursor-pointer items-center justify-center rounded-full bg-[#5e0b26] text-[#f6ead9] transition-colors duration-200 hover:bg-[#7d1235] whitespace-nowrap tabular-nums"
+            className="flex cursor-pointer items-center justify-center rounded-full bg-[#5e0b26] text-[#f6ead9] shadow-[0_14px_30px_rgba(94,11,38,0.28)] transition-all duration-200 hover:bg-[#7d1235] hover:shadow-[0_18px_36px_rgba(94,11,38,0.34)] whitespace-nowrap tabular-nums"
             style={{
               width: !isPortrait
-                ? 'max(240px, calc(340 * var(--u)))'
-                : 'max(210px, calc(248 * var(--u)))',
+                ? 'max(252px, calc(352 * var(--u)))'
+                : 'max(220px, calc(260 * var(--u)))',
               height: !isPortrait
-                ? 'max(42px, calc(64 * var(--u)))'
+                ? 'max(44px, calc(64 * var(--u)))'
                 : 'max(42px, calc(50 * var(--u)))',
               fontSize: !isPortrait
                 ? 'max(14px, calc(20 * var(--u)))'
                 : 'max(14px, calc(16 * var(--u)))',
               fontWeight: 500,
-              gap: '0.65em',
+              gap: '0.58em',
             }}
           >
+            <BagIcon className="h-[1.05em] w-[1.05em] shrink-0" />
             <span>{addedFeedback ? 'أُضيفت للسلة' : 'أضف الزجاجة'}</span>
             <span aria-hidden="true">—</span>
             <span>{formatEgp(heroSize.priceEgp)}</span>
@@ -344,6 +453,62 @@ export function StageLayer({
         className="absolute inset-0"
         style={sectionStyle(sectionStates[1])}
       >
+        {/* Botanical iris blooms & floating petals framing the bottle on the left */}
+        {!isPortrait && (
+          <>
+            <div
+              className="flower-sprite bloom-breathe absolute"
+              style={{
+                ['--r' as string]: '10deg',
+                width: 'calc(440 * var(--u))',
+                height: 'calc(440 * var(--u))',
+                left: 'calc(-155 * var(--u))',
+                bottom: 'calc(60 * var(--u))',
+                backgroundPosition: '0 0',
+                filter: 'drop-shadow(0 16px 26px rgba(94, 11, 38, 0.14))',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '-22deg',
+                width: 'calc(150 * var(--u))',
+                height: 'calc(150 * var(--u))',
+                left: 'calc(50% - 540 * var(--u))',
+                top: 'calc(50% - 310 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'saturate(1.18) drop-shadow(0 12px 16px rgba(94, 11, 38, 0.14))',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-b absolute"
+              style={{
+                ['--r' as string]: '30deg',
+                width: 'calc(115 * var(--u))',
+                height: 'calc(115 * var(--u))',
+                left: 'calc(50% - 125 * var(--u))',
+                top: 'calc(50% + 210 * var(--u))',
+                backgroundPosition: '100% 100%',
+                filter: 'blur(2.4px) saturate(1.14)',
+                opacity: 0.78,
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-b absolute"
+              style={{
+                ['--r' as string]: '-12deg',
+                width: 'calc(110 * var(--u))',
+                height: 'calc(110 * var(--u))',
+                right: 'calc(55 * var(--u))',
+                top: 'calc(120 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'blur(3.2px)',
+                opacity: 0.65,
+              }}
+            />
+          </>
+        )}
+
         <div
           className="pointer-events-auto absolute text-[#5e0b26]"
           style={
@@ -441,29 +606,84 @@ export function StageLayer({
         className="absolute inset-0"
         style={sectionStyle(sectionStates[2])}
       >
-        {/* Iris flower behind the bottle */}
+        {/* Iris flower & swirling mist petals behind the open bottle */}
         {!isPortrait ? (
-          <div
-            className="flower-sprite absolute"
-            style={{
-              width: 'calc(560 * var(--u))',
-              height: 'calc(560 * var(--u))',
-              left: 'calc(-216 * var(--u))',
-              top: 'calc(50% - 368 * var(--u))',
-              backgroundPosition: '0 0',
-              transform: 'rotate(4deg)',
-            }}
-          />
+          <>
+            {/* Radiant rose-gold spray halo behind the nozzle & lifted cap */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute rounded-full"
+              style={{
+                width: 'calc(540 * var(--u))',
+                height: 'calc(540 * var(--u))',
+                left: 'calc(50% - 216 * var(--u))',
+                top: 'calc(50% - 120 * var(--u))',
+                transform: 'translate(-50%, -50%)',
+                background:
+                  'radial-gradient(circle, rgba(255,244,238,0.68) 0%, rgba(242,190,202,0.34) 40%, rgba(242,190,202,0) 74%)',
+                filter: 'blur(14px)',
+              }}
+            />
+            <div
+              className="flower-sprite bloom-breathe absolute"
+              style={{
+                ['--r' as string]: '4deg',
+                width: 'calc(590 * var(--u))',
+                height: 'calc(590 * var(--u))',
+                left: 'calc(-210 * var(--u))',
+                top: 'calc(50% - 372 * var(--u))',
+                backgroundPosition: '0 0',
+                filter: 'drop-shadow(0 18px 28px rgba(94, 11, 38, 0.16))',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '-28deg',
+                width: 'calc(162 * var(--u))',
+                height: 'calc(162 * var(--u))',
+                left: 'calc(50% - 40 * var(--u))',
+                top: 'calc(50% - 295 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'saturate(1.22) drop-shadow(0 12px 18px rgba(94, 11, 38, 0.14))',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-b absolute"
+              style={{
+                ['--r' as string]: '20deg',
+                width: 'calc(140 * var(--u))',
+                height: 'calc(140 * var(--u))',
+                left: 'calc(50% - 540 * var(--u))',
+                top: 'calc(50% + 140 * var(--u))',
+                backgroundPosition: '100% 100%',
+                filter: 'blur(1.8px) saturate(1.16)',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '48deg',
+                width: 'calc(110 * var(--u))',
+                height: 'calc(110 * var(--u))',
+                right: 'calc(40 * var(--u))',
+                bottom: 'calc(140 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'blur(2.8px)',
+                opacity: 0.72,
+              }}
+            />
+          </>
         ) : (
           <div
-            className="flower-sprite absolute"
+            className="flower-sprite bloom-breathe absolute"
             style={{
-              width: 'calc(250 * var(--u))',
-              height: 'calc(250 * var(--u))',
+              ['--r' as string]: '4deg',
+              width: 'calc(270 * var(--u))',
+              height: 'calc(270 * var(--u))',
               left: 'calc(-128 * var(--u))',
               top: 'calc(50% - 300 * var(--u))',
               backgroundPosition: '0 0',
-              transform: 'rotate(4deg)',
             }}
           />
         )}
@@ -545,19 +765,22 @@ export function StageLayer({
           />
         </div>
 
-        {/* Flat petal near the disc */}
+        {/* Flat petals & night-kissed iris blooms framing the glowing disc */}
         <div
-          className="flower-sprite absolute"
+          className="flower-sprite petal-float-a absolute"
           style={
             !isPortrait
               ? {
+                  ['--r' as string]: '-12deg',
                   width: 'calc(230 * var(--u))',
                   height: 'calc(230 * var(--u))',
                   left: 'calc(50% - 690 * var(--u))',
                   top: 'calc(50% - 322 * var(--u))',
                   backgroundPosition: '100% 100%',
+                  filter: 'drop-shadow(0 16px 24px rgba(53, 16, 43, 0.25))',
                 }
               : {
+                  ['--r' as string]: '-10deg',
                   width: 'calc(110 * var(--u))',
                   height: 'calc(110 * var(--u))',
                   left: 'calc(50% - 170 * var(--u))',
@@ -566,6 +789,49 @@ export function StageLayer({
                 }
           }
         />
+        {!isPortrait && (
+          <>
+            <div
+              className="flower-sprite bloom-breathe absolute"
+              style={{
+                ['--r' as string]: '-14deg',
+                width: 'calc(440 * var(--u))',
+                height: 'calc(440 * var(--u))',
+                left: 'calc(-140 * var(--u))',
+                bottom: 'calc(-40 * var(--u))',
+                backgroundPosition: '0 0',
+                opacity: 0.78,
+                filter: nightAmount > 0.5 ? 'brightness(0.76) saturate(1.22)' : 'none',
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-b absolute"
+              style={{
+                ['--r' as string]: '28deg',
+                width: 'calc(146 * var(--u))',
+                height: 'calc(146 * var(--u))',
+                left: 'calc(50% - 92 * var(--u))',
+                top: 'calc(50% + 225 * var(--u))',
+                backgroundPosition: '0 100%',
+                filter: 'blur(1.8px) saturate(1.2)',
+                opacity: 0.85,
+              }}
+            />
+            <div
+              className="flower-sprite petal-float-a absolute"
+              style={{
+                ['--r' as string]: '42deg',
+                width: 'calc(124 * var(--u))',
+                height: 'calc(124 * var(--u))',
+                right: 'calc(48 * var(--u))',
+                bottom: 'calc(150 * var(--u))',
+                backgroundPosition: '100% 100%',
+                filter: 'blur(2.8px)',
+                opacity: 0.65,
+              }}
+            />
+          </>
+        )}
 
         {/* Copy + Switch (uses blended foreground variable --fg) */}
         <div

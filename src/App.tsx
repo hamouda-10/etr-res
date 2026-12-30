@@ -1,4 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  AtmosphereCanvas,
+  type AtmosphereCanvasHandle,
+} from './components/AtmosphereCanvas';
+import { BotanicalBackdrop } from './components/BotanicalBackdrop';
 import { CartDrawer, type CartItem } from './components/CartDrawer';
 import { CheckoutModal, type SavedOrder } from './components/CheckoutModal';
 import { ShopDrawer } from './components/ShopDrawer';
@@ -118,6 +123,7 @@ function loadJson<T>(key: string, fallback: T): T {
 export default function App() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const rendererRef = useRef<BottleRenderer | null>(null);
+  const mistRef = useRef<AtmosphereCanvasHandle | null>(null);
   const bgNightRef = useRef<HTMLDivElement | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -662,6 +668,12 @@ export default function App() {
         swappedNav: false,
         isIntro: false,
       };
+      // Trigger silky perfume spray cloud when cap lifts on section 3 ("هالة العطر")
+      if (clamped === 2) {
+        window.setTimeout(() => {
+          mistRef.current?.burstMist(portrait ? 0.52 : 0.35, portrait ? 0.34 : 0.30, 56);
+        }, 880);
+      }
       dirtyRef.current = true;
       scheduleFrameRef.current();
     },
@@ -682,6 +694,8 @@ export default function App() {
       startTime: performance.now(),
       startYaw: manualYawRef.current,
     };
+    const b = lastBottleBoundsRef.current;
+    mistRef.current?.burstMist(b.cx / Math.max(1, window.innerWidth), b.cy / Math.max(1, window.innerHeight), 28);
     dirtyRef.current = true;
     scheduleFrameRef.current();
   }, []);
@@ -981,6 +995,12 @@ export default function App() {
 
   const handleAddHeroBottle = () => {
     addToCart(activePerfume, selectedHeroMl);
+    const b = lastBottleBoundsRef.current;
+    mistRef.current?.burstMist(
+      b.cx / Math.max(1, window.innerWidth),
+      Math.max(0.2, (b.cy - b.scalePx * 0.45) / Math.max(1, window.innerHeight)),
+      38
+    );
     setAddedFeedback(true);
     window.setTimeout(() => setAddedFeedback(false), 1400);
   };
@@ -1053,6 +1073,9 @@ export default function App() {
         aria-hidden="true"
       />
 
+      {/* Layer 2.5: Volumetric diagonal sunlit rays & velvet silk drapery */}
+      <BotanicalBackdrop nightAmount={nightAmountUI} />
+
       {/* Layer 3: Four choreographed sections (behind the live bottle) */}
       <StageLayer
         isPortrait={isPortrait}
@@ -1075,6 +1098,17 @@ export default function App() {
         ref={canvasRef}
         className="pointer-events-none fixed inset-0 z-20 h-full w-full"
         aria-hidden="true"
+      />
+
+      {/* Layer 4.5: Scattered perfume mist & floating rose-gold shimmer droplets */}
+      <AtmosphereCanvas
+        ref={mistRef}
+        nightAmount={nightAmountUI}
+        tintRgb={[
+          Math.min(255, activePerfume.optics.shadowRgb[0] + 120),
+          Math.min(255, activePerfume.optics.shadowRgb[1] + 135),
+          Math.min(255, activePerfume.optics.shadowRgb[2] + 125),
+        ]}
       />
 
       {/* Layer 5: Permanent navigation and bottom controls */}

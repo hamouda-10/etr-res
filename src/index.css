@@ -68,11 +68,11 @@ body.stage-locked {
 /* Backgrounds */
 .bg-day {
   background: radial-gradient(
-    ellipse 62% 74% at 50% 46%,
-    #f0e9dc 0%,
-    #f0e6da 45%,
-    #f0dad4 82%,
-    #edcfce 100%
+    ellipse 72% 80% at 48% 42%,
+    #fbf2ec 0%,
+    #f6e2dc 38%,
+    #ecc6cb 76%,
+    #e2b2ba 100%
   );
 }
 
@@ -91,6 +91,74 @@ body.stage-locked {
   background-size: 200% 200%;
   background-repeat: no-repeat;
   pointer-events: none;
+  will-change: transform;
+}
+
+@keyframes petalFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(calc(10 * var(--u)), calc(-14 * var(--u)), 0) rotate(calc(var(--r, 0deg) + 9deg));
+  }
+}
+
+@keyframes petalFloatB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 0deg));
+  }
+  50% {
+    transform: translate3d(calc(-12 * var(--u)), calc(12 * var(--u)), 0) rotate(calc(var(--r, 0deg) - 10deg));
+  }
+}
+
+@keyframes petalFloatC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--r, 66deg));
+  }
+  50% {
+    transform: translate3d(calc(4 * var(--u)), calc(-5 * var(--u)), 0) rotate(calc(var(--r, 66deg) + 4deg));
+  }
+}
+
+@keyframes bloomBreathe {
+  0%, 100% {
+    transform: rotate(var(--r, 0deg)) scale(1);
+  }
+  50% {
+    transform: rotate(calc(var(--r, 0deg) + 1.8deg)) scale(1.018);
+  }
+}
+
+@keyframes rayBreath {
+  0%, 100% {
+    opacity: 0.72;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.96;
+    transform: translate3d(1.5%, -0.8%, 0);
+  }
+}
+
+.petal-float-a {
+  animation: petalFloatA 9.5s ease-in-out infinite;
+}
+
+.petal-float-b {
+  animation: petalFloatB 11.2s ease-in-out infinite;
+}
+
+.petal-float-c {
+  animation: petalFloatC 8.4s ease-in-out infinite;
+}
+
+.bloom-breathe {
+  animation: bloomBreathe 12s ease-in-out infinite;
+}
+
+.sun-beam-pulse {
+  animation: rayBreath 14s ease-in-out infinite;
 }
 
 /* Nav link animated underline */
@@ -271,7 +339,12 @@ textarea:focus-visible {
   .mode-switch-thumb,
   .animate-drawer-in,
   .animate-modal-in,
-  .animate-backdrop-in {
+  .animate-backdrop-in,
+  .petal-float-a,
+  .petal-float-b,
+  .petal-float-c,
+  .bloom-breathe,
+  .sun-beam-pulse {
     transition: none !important;
     animation: none !important;
   }
