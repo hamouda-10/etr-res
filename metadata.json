@@ -1,0 +1,6 @@
+{
+  "name": "إيسولفي — عطر إيريس",
+  "description": "دار عطور إيسولفي الفاخرة بالخط العربي الرقعة، عرض تفاعلي ثلاثي الأبعاد للزجاجة مع متجر كامل بالأسعار المصرية وخيارات دفع محلية متنوعة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

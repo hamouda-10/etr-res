@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+:root {
+  --ink: #5e0b26;
+  --ink-hover: #7d1235;
+  --cream: #f6ead9;
+  --page-bg: #f1e4db;
+  --hairline: rgba(94, 11, 38, 0.27);
+  --hairline-light: rgba(246, 234, 217, 0.34);
+  --night: 0;
+  --fg: rgb(94, 11, 38);
+  --fg-muted: rgba(94, 11, 38, 0.72);
+  --circle-hover: rgba(94, 11, 38, 0.09);
+  --u: min(calc(100vw / 1440), calc(100svh / 900));
+  --font-display: "Aref Ruqaa", serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  :root {
+    --u: min(calc(100vw / 390), calc(100svh / 800));
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--page-bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.stage-locked {
+  position: fixed;
+  inset: 0;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+}
+
+.font-ruqaa {
+  font-family: var(--font-display);
+  font-feature-settings: "liga" 1, "calt" 1;
+}
+
+.font-sans-ar {
+  font-family: var(--font-body);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Backgrounds */
+.bg-day {
+  background: radial-gradient(
+    ellipse 62% 74% at 50% 46%,
+    #f0e9dc 0%,
+    #f0e6da 45%,
+    #f0dad4 82%,
+    #edcfce 100%
+  );
+}
+
+.bg-night {
+  background: radial-gradient(
+    ellipse 52% 72% at 66% 50%,
+    #5c1a40 0%,
+    #451331 48%,
+    #35102b 100%
+  );
+}
+
+/* Flower sprite from exact 2x2 sheet */
+.flower-sprite {
+  background-image: url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261230_123555_d93a9b86-8c36-4c06-bda9-9ffa9b3b773b.png&w=2048&q=85");
+  background-size: 200% 200%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+
+/* Nav link animated underline */
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-bottom: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  height: 1.5px;
+  width: 100%;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.25s ease;
+}
+
+.nav-link:hover::after,
+.nav-link[data-active="true"]::after {
+  transform: scaleX(1);
+}
+
+/* Focus outline */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 1.5px solid currentColor;
+  outline-offset: 5px;
+}
+
+/* Accordion quick transition */
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.14s ease-out;
+}
+
+.accordion-panel[data-open="true"] {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.accordion-body-text {
+  opacity: 0;
+  transition: opacity 0.1s ease-out;
+}
+
+.accordion-panel[data-open="true"] .accordion-body-text {
+  opacity: 1;
+}
+
+.accordion-title-text {
+  display: inline-block;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-trigger:hover .accordion-title-text {
+  transform: translateX(calc(-8 * var(--u)));
+}
+
+.accordion-plus-v {
+  transform-origin: center;
+  transition: transform 0.12s ease-out, opacity 0.12s ease-out;
+}
+
+.accordion-trigger[aria-expanded="true"] .accordion-plus-v {
+  transform: scaleY(0);
+  opacity: 0;
+}
+
+/* Dawn & dark luminous disc */
+.dawn-disc {
+  background: linear-gradient(180deg, #f7e9cf 0%, #f3dfc6 45%, #ecc2b8 100%);
+}
+
+.dawn-disc-glow {
+  box-shadow:
+    0 0 calc(34 * var(--u)) rgba(246, 190, 190, 0.62),
+    0 0 calc(120 * var(--u)) rgba(206, 92, 128, 0.55);
+}
+
+/* Sliding thumb switch */
+.mode-switch-thumb {
+  transition:
+    transform 0.31s cubic-bezier(0.45, 0.05, 0.25, 1),
+    background-color 0.31s ease;
+}
+
+/* Scrollbar inside drawers/modals only */
+.drawer-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  user-select: text;
+  -webkit-user-select: text;
+  touch-action: pan-y;
+}
+
+.drawer-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.drawer-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.drawer-scroll::-webkit-scrollbar-thumb {
+  background: rgba(94, 11, 38, 0.22);
+  border-radius: 999px;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalFadeScale {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-modal-in {
+  animation: modalFadeScale 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-backdrop-in {
+  animation: backdropFade 0.2s ease-out forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-link::after,
+  .accordion-panel,
+  .accordion-body-text,
+  .accordion-title-text,
+  .accordion-plus-v,
+  .mode-switch-thumb,
+  .animate-drawer-in,
+  .animate-modal-in,
+  .animate-backdrop-in {
+    transition: none !important;
+    animation: none !important;
+  }
+}
